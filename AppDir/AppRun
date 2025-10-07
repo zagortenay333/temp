@@ -1,0 +1,17 @@
+#!/bin/bash
+
+dir="$(readlink -f "$(dirname "$0")")"
+
+export XDG_DATA_DIRS="${dir}/data:${dir}/usr/share:${XDG_DATA_DIRS}"
+
+export LD_LIBRARY_PATH="${dir}/usr/lib:${LD_LIBRARY_PATH}"
+
+EXEC="${dir}/usr/bin/kronomi"
+
+cd "$dir"
+
+echo "=========================="
+echo $dir
+echo "=========================="
+
+exec "$EXEC" "$@"
